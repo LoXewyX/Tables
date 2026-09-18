@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+:root {
+    font-family:
+        Inter,
+        ui-sans-serif,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+    color: #0f172a;
+    background: #020617;
+
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+
+html,
+body {
+    overscroll-behavior: none;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+
+    /*
+   * Android no debe interpretar los gestos
+   * como navegación del navegador.
+   */
+    touch-action: none;
+
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+input,
+select,
+textarea {
+    font: inherit;
+
+    user-select: text;
+    -webkit-user-select: text;
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
+.room-grid {
+    background-color: #f8fafc;
+
+    background-image:
+        linear-gradient(#e2e8f0 1px, transparent 1px),
+        linear-gradient(90deg, #e2e8f0 1px, transparent 1px);
+
+    background-size: 32px 32px;
+}
+
+.safe-top {
+    padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@keyframes guest-panel-enter {
+    from {
+        opacity: 0;
+        transform: translateY(-6px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes guest-list-enter {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes guest-item-enter {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.guest-panel-enter {
+    transform-origin: top right;
+    animation: guest-panel-enter 180ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    will-change: transform, opacity;
+}
+
+.guest-list-enter {
+    animation: guest-list-enter 160ms ease-out both;
+    will-change: transform, opacity;
+}
+
+.guest-item-enter {
+    animation: guest-item-enter 180ms ease-out both;
+    will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .guest-panel-enter,
+    .guest-list-enter,
+    .guest-item-enter {
+        animation: none;
+    }
+}
+
+@keyframes toolbar-submenu-enter {
+    from {
+        opacity: 0;
+        transform: translateX(-4px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+@keyframes toolbar-submenu-item-enter {
+    from {
+        opacity: 0;
+        transform: translateY(3px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.toolbar-submenu-enter {
+    transform-origin: left center;
+    animation: toolbar-submenu-enter 150ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    will-change: transform, opacity;
+}
+
+.toolbar-submenu-enter > * {
+    animation: toolbar-submenu-item-enter 130ms ease-out both;
+}
+
+.toolbar-submenu-enter > *:nth-child(1) {
+    animation-delay: 20ms;
+}
+
+.toolbar-submenu-enter > *:nth-child(2) {
+    animation-delay: 35ms;
+}
+
+.toolbar-submenu-enter > *:nth-child(3) {
+    animation-delay: 50ms;
+}
+
+.toolbar-submenu-enter > *:nth-child(4) {
+    animation-delay: 65ms;
+}
+
+.toolbar-submenu-enter > *:nth-child(5) {
+    animation-delay: 80ms;
+}
+
+.toolbar-submenu-enter > *:nth-child(6) {
+    animation-delay: 95ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .toolbar-submenu-enter,
+    .toolbar-submenu-enter > * {
+        animation: none;
+    }
+}

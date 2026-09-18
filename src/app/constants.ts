@@ -1,0 +1,9 @@
+export const ROOM_EDGE_MARGIN = 24;
+export const TEXT_EDGE_MARGIN = 24;
+export const MIN_ROOM_SIZE = 200;
+export const MIN_DOOR_SIZE = 60;
+export const DEFAULT_DOOR_SIZE = 100;
+export const HISTORY_GROUP_DELAY = 400;
+export const ZOOM_REFERENCE = 0.5;
+export const MIN_ZOOM = 0.125;
+export const MAX_ZOOM = 2;
